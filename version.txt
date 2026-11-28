@@ -1,2 +1,2 @@
-Última versión de Administrador de Negocios: v5000
-https://github.com/adnofair/Administrador-de-Negocios/raw/gh-pages/Update.zip
+Última versión de Administrador de Negocios: v6129
+https://raw.githubusercontent.com/adnofair/Administrador-de-Negocios/refs/heads/main/update.zip
