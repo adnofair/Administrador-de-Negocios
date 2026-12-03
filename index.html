@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
+{% capture url_contacto %}{% if site.contacto != "" %}{{ site.contacto }}{% else %}#licencias{% endif %}{% endcapture %}
+{% capture url_guia %}{{ '/assets/docs/Guia_de_Usuario.pdf' | relative_url }}{% endcapture %}
+
 <section class="hero">
   <div class="contenedor hero__inner">
     <div class="hero__texto">
@@ -8,23 +11,28 @@ layout: default
       <h1>El punto de venta que vive en <span class="resalta">tu computadora</span></h1>
       <p class="hero__lead">Administrador de Negocios es un PDV local y ligero: ventas, inventario, tickets y caja sin depender de internet ni de equipos potentes.</p>
       <div class="hero__acciones">
-        <a class="boton" href="{{ site.descarga }}">
+        {% if site.instalador != "" %}
+        <a class="boton" href="{{ site.instalador }}">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
           Descargar para Windows
         </a>
+        {% else %}
+        <a class="boton" href="#licencias">Ver licencias</a>
+        {% endif %}
         <a class="boton boton--fantasma" href="#funciones">Ver funciones</a>
       </div>
-      <p class="hero__nota">Gratis · Archivo .zip de ~4.6 MB · Funciona sin conexión</p>
+      <p class="hero__nota">Para Windows · Desde $6 MXN al día por equipo · Funciona sin conexión{% if site.instalador == "" %} · Instalador próximamente{% endif %}</p>
     </div>
     <div class="hero__visual" aria-hidden="true">
       <div class="ventana">
-        <div class="ventana__barra"><i></i><i></i><i></i><span>Venta 1</span></div>
+        <div class="ventana__barra"><i></i><i></i><i></i><span>Venta 1</span><span class="ventana__mas">+</span></div>
         <div class="ventana__cuerpo">
           <div class="fila fila--titulo"><span>Producto</span><span>Cant.</span><span>Importe</span></div>
           <div class="fila"><span>Filtro de aceite</span><span>2</span><span>$240.00</span></div>
           <div class="fila"><span>Balatas delanteras</span><span>1</span><span>$560.00</span></div>
           <div class="fila"><span>Bujía iridio</span><span>4</span><span>$720.00</span></div>
           <div class="fila fila--total"><span>Total</span><span></span><span>$1,520.00</span></div>
+          <div class="ventana__pago"><span>Efectivo · Pago $1,600.00</span><span>Cambio $80.00</span></div>
         </div>
       </div>
     </div>
@@ -41,17 +49,17 @@ layout: default
       <article class="tarjeta">
         <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 1.9-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div>
         <h3>Ventas simultáneas</h3>
-        <p>Atiende varias ventas a la vez en pestañas, cada una con su propio método de pago y descuento, con redondeo del precio final.</p>
+        <p>Atiende varias ventas a la vez en pestañas. Cobra en efectivo, tarjeta, transferencia o cheque, con lector de código de barras.</p>
       </article>
       <article class="tarjeta">
         <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
         <h3>Tickets y presupuestos</h3>
-        <p>Imprime tickets con campo de firma del cliente, guarda presupuestos y conviértelos en venta cuando el cliente regrese.</p>
+        <p>Imprime tickets con tu logo y firma del cliente. Guarda presupuestos, cárgalos a la venta después y haz devoluciones desde el historial.</p>
       </article>
       <article class="tarjeta">
         <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div>
         <h3>Inventario completo</h3>
-        <p>Productos con secciones, proveedores, ubicación en tienda, existencias y foto. Edita varios a la vez e importa catálogos masivos.</p>
+        <p>Productos con sección, proveedor, ubicación, existencias y foto. Restaura los eliminados e importa o actualiza catálogos desde CSV.</p>
       </article>
       <article class="tarjeta">
         <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
@@ -59,14 +67,29 @@ layout: default
         <p>Encuentra por código, descripción, año, sección o proveedor. QuickParts localiza refacciones compatibles con un modelo de auto.</p>
       </article>
       <article class="tarjeta">
+        <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 2 2 4-4"/></svg></div>
+        <h3>Pedidos a proveedores</h3>
+        <p>Genera pedidos automáticos de productos con stock bajo o agotados, por proveedor o por sección, con la cantidad sugerida.</p>
+      </article>
+      <article class="tarjeta">
         <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
         <h3>Caja y corte</h3>
-        <p>Registra los movimientos de caja e imprime el resumen del corte, agrupando ventas por usuario o por número de ticket.</p>
+        <p>Abre la caja con un fondo inicial, registra ingresos y retiros, y lleva el total por medio de pago. Imprime el corte detallado o en resumen.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Totales y reportes</h3>
+        <p>Consulta ventas y devoluciones por día, rango de fechas o usuario, y exporta los resultados a CSV.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/></svg></div>
+        <h3>Clientes y usuarios</h3>
+        <p>Registra clientes con su porcentaje de descuento. Crea usuarios con contraseña y elige a qué secciones tiene acceso cada uno.</p>
       </article>
       <article class="tarjeta">
         <div class="tarjeta__icono"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="6" rx="1"/><rect x="14" y="4" width="8" height="6" rx="1"/><rect x="8" y="15" width="8" height="6" rx="1"/><path d="M6 10v2h12v-2M12 12v3"/></svg></div>
         <h3>Red local entre equipos</h3>
-        <p>Conecta varias computadoras del negocio: existencias, tickets y caja se sincronizan, y si se cae la red sigues vendiendo.</p>
+        <p>Conecta varias PC con una carpeta compartida: productos, tickets y caja se sincronizan. Usa un equipo como impresora o visor de fotos.</p>
       </article>
     </div>
   </div>
@@ -77,32 +100,125 @@ layout: default
     <div><strong>100% local</strong><span>Tus datos se quedan en tu equipo</span></div>
     <div><strong>Sin internet</strong><span>Vende aunque no haya conexión</span></div>
     <div><strong>Ligero</strong><span>Corre en computadoras modestas</span></div>
-    <div><strong>Se actualiza solo</strong><span>Recibe mejoras desde el programa</span></div>
+    <div><strong>A tu medida</strong><span>Tema claro u oscuro, colores y logo</span></div>
   </div>
 </section>
 
-<section class="seccion" id="requisitos">
+<section class="seccion" id="licencias">
+  <div class="contenedor">
+    <header class="seccion__cabeza">
+      <h2>Licencias</h2>
+      <p>Paga solo por el tiempo que lo uses, por equipo. Mientras más largo el plan, menor el costo por día.</p>
+    </header>
+    <div class="planes">
+      {% for plan in site.data.licencias %}
+      {% assign total_equipo = plan.precio_dia | times: plan.dias %}
+      <article class="plan{% if plan.destacado %} plan--destacado{% endif %}">
+        {% if plan.destacado %}<span class="plan__insignia">Mejor precio</span>{% endif %}
+        <h3>{{ plan.nombre }}</h3>
+        <p class="plan__periodo">{% if plan.dias == 1 %}1 día{% else %}{{ plan.dias }} días{% endif %}</p>
+        <p class="plan__precio">${{ plan.precio_dia }}<small> /día</small></p>
+        <p class="plan__unidad">por equipo{% if plan.dias > 1 %} · <span data-dinero="{{ total_equipo }}">${{ total_equipo }}</span> en total{% endif %}</p>
+        <p class="plan__nota">{{ plan.nota }}</p>
+        {% capture msg %}Hola, me interesa la licencia {{ plan.nombre | downcase }} de Administrador de Negocios.{% endcapture %}
+        <a class="boton{% unless plan.destacado %} boton--borde{% endunless %}" href="{% if site.contacto contains 'wa.me' %}{{ site.contacto }}?text={{ msg | url_encode }}{% else %}{{ url_contacto }}{% endif %}"{% if site.contacto != "" %} target="_blank" rel="noopener"{% endif %}>Solicitar</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="promo">
+      <div class="promo__texto">
+        <span class="promo__etiqueta">Promoción</span>
+        <h3>Un equipo de regalo</h3>
+        <p>Al contratar {{ site.promo_minimo_equipos }} equipos o más, uno de ellos no se cobra. Por ejemplo, con 3 equipos en plan mensual pagas $16 al día en lugar de $24.</p>
+        <p class="promo__letra">Promoción aplicable máximo 12 meses por negocio.</p>
+      </div>
+
+      <form class="calc" id="calculadora" data-promo="{{ site.promo_minimo_equipos }}" onsubmit="return false">
+        <h3 class="calc__titulo">Calcula tu costo</h3>
+        <fieldset class="calc__planes">
+          <legend>Plan</legend>
+          {% for plan in site.data.licencias %}
+          <label><input type="radio" name="plan" value="{{ plan.nombre }}" data-dias="{{ plan.dias }}" data-precio="{{ plan.precio_dia }}"{% if forloop.index == 3 %} checked{% endif %}><span>{{ plan.nombre }}</span></label>
+          {% endfor %}
+        </fieldset>
+        <div class="calc__equipos">
+          <label for="calc-equipos">Número de equipos</label>
+          <div class="paso">
+            <button type="button" data-paso="-1" aria-label="Quitar un equipo">−</button>
+            <input id="calc-equipos" type="number" min="1" max="99" value="3" inputmode="numeric">
+            <button type="button" data-paso="1" aria-label="Agregar un equipo">+</button>
+          </div>
+        </div>
+        <dl class="calc__resultado">
+          <div><dt>Subtotal</dt><dd data-calc="subtotal">—</dd></div>
+          <div class="calc__descuento"><dt>Equipo de regalo</dt><dd data-calc="descuento">—</dd></div>
+          <div class="calc__total"><dt>Total</dt><dd data-calc="total">—</dd></div>
+        </dl>
+        <p class="calc__dia" data-calc="dia"></p>
+        {% if site.contacto contains 'wa.me' %}
+        <a class="boton boton--whatsapp" data-calc="whatsapp" data-base="{{ site.contacto }}" href="{{ site.contacto }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+          Solicitar por WhatsApp
+        </a>
+        {% endif %}
+      </form>
+    </div>
+
+    <p class="planes__aviso">Precios en pesos mexicanos. Promociones sujetas a cambios sin previo aviso.</p>
+  </div>
+</section>
+
+<section class="seccion seccion--gris" id="requisitos">
   <div class="contenedor dos-columnas">
     <div>
       <h2>Requisitos</h2>
       <p class="texto-suave">Administrador de Negocios está hecho para funcionar en el equipo que ya tienes en el mostrador.</p>
       <ul class="lista-requisitos">
         <li><span>Sistema</span><strong>Windows</strong></li>
-        <li><span>Espacio en disco</span><strong>~10 MB más tus datos</strong></li>
         <li><span>Internet</span><strong>No necesario</strong></li>
         <li><span>Red local</span><strong>Opcional, para varios equipos</strong></li>
-        <li><span>Impresora</span><strong>Opcional, para tickets</strong></li>
+        <li><span>Impresora de tickets</span><strong>Opcional</strong></li>
+        <li><span>Lector de código de barras</span><strong>Opcional</strong></li>
       </ul>
     </div>
     <div>
-      <h2>Instalación</h2>
+      <h2>Primeros pasos</h2>
       <ol class="pasos">
-        <li><strong>Descarga</strong> el archivo <code>update.zip</code>.</li>
-        <li><strong>Descomprime</strong> la carpeta donde quieras guardar el programa.</li>
-        <li><strong>Ejecuta</strong> <code>adn.exe</code> y comienza a registrar tus productos.</li>
+        <li><strong>Abre el programa</strong> con el acceso directo del escritorio. También está en <code>Documentos › Administrador de Negocios › adn.exe</code>.</li>
+        <li><strong>Configura tu negocio</strong> en Ajustes: datos y logo del ticket, colores, usuarios y, si tienes varios equipos, la red.</li>
+        <li><strong>Registra tus productos</strong> uno por uno o impórtalos desde un archivo CSV, y empieza a vender.</li>
       </ol>
-      <a class="boton" href="{{ site.descarga }}">Descargar ahora</a>
+      {% if site.instalador != "" %}
+      <a class="boton" href="{{ site.instalador }}">Descargar instalador</a>
+      {% else %}
+      <p class="aviso"><strong>Instalador próximamente.</strong> Muy pronto podrás descargarlo desde esta página.</p>
+      {% endif %}
     </div>
+  </div>
+</section>
+
+<section class="seccion" id="guia">
+  <div class="contenedor guia">
+    <div class="guia__texto">
+      <h2>Guía de usuario</h2>
+      <p class="texto-suave">Explica paso a paso cada función del programa, con capturas de pantalla.</p>
+      <ul class="guia__temas">
+        <li>Ventas, descuentos y presupuestos</li>
+        <li>Caja e historial de tickets</li>
+        <li>Productos, pedidos e importación CSV</li>
+        <li>Totales y clientes</li>
+        <li>Ajustes de ticket, fotos y usuarios</li>
+        <li>Configuración de red</li>
+      </ul>
+      <a class="boton" href="{{ url_guia }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 14h6M9 17h4"/></svg>
+        Abrir guía (PDF, 53 páginas)
+      </a>
+    </div>
+    <a class="guia__portada" href="{{ url_guia }}" target="_blank" rel="noopener" aria-label="Abrir la guía de usuario">
+      <img src="{{ '/assets/img/guia-portada.png' | relative_url }}" alt="Portada de la guía de usuario" width="600" height="425" loading="lazy">
+    </a>
   </div>
 </section>
 
