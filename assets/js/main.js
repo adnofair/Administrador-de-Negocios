@@ -14,6 +14,62 @@
       .catch(function () {});
   }
 
+
+  // Formato de dinero en pesos
+  function dinero(n) {
+    return "$" + Number(n).toLocaleString("es-MX", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  document.querySelectorAll("[data-dinero]").forEach(function (el) {
+    el.textContent = dinero(el.getAttribute("data-dinero"));
+  });
+
+  // Calculadora de licencias
+  var calc = document.getElementById("calculadora");
+  if (calc) {
+    var promo = parseInt(calc.getAttribute("data-promo"), 10) || 0;
+    var campo = calc.querySelector("#calc-equipos");
+    var salida = function (k) { return calc.querySelector('[data-calc="' + k + '"]'); };
+
+    var actualizar = function () {
+      var plan = calc.querySelector('input[name="plan"]:checked');
+      var n = Math.max(1, Math.min(99, parseInt(campo.value, 10) || 1));
+      var dias = parseInt(plan.getAttribute("data-dias"), 10);
+      var precio = parseFloat(plan.getAttribute("data-precio"));
+      var subtotal = precio * dias * n;
+      var regalo = promo && n >= promo ? precio * dias : 0;
+      var total = subtotal - regalo;
+      salida("subtotal").textContent = dinero(subtotal);
+      salida("descuento").textContent = regalo ? "−" + dinero(regalo) : "—";
+      calc.querySelector(".calc__descuento").classList.toggle("activo", !!regalo);
+      salida("total").textContent = dinero(total);
+      salida("dia").textContent =
+        n + (n === 1 ? " equipo" : " equipos") + " · " +
+        (dias === 1 ? "1 día" : dias + " días") + " · equivale a " + dinero(total / dias) + " al día" +
+        (!regalo && promo && n === promo - 1 ? ". Agrega 1 equipo más y te sale gratis." : "");
+      var wa = salida("whatsapp");
+      if (wa) {
+        var texto = "Hola, me interesa la licencia " + plan.value.toLowerCase() + " de Administrador de Negocios para " +
+          n + (n === 1 ? " equipo" : " equipos") + ". Según la calculadora de la página, el total es de " + dinero(total) + " MXN.";
+        wa.href = wa.getAttribute("data-base") + "?text=" + encodeURIComponent(texto);
+      }
+    };
+
+    calc.addEventListener("change", actualizar);
+    campo.addEventListener("input", actualizar);
+    campo.addEventListener("blur", function () {
+      campo.value = Math.max(1, Math.min(99, parseInt(campo.value, 10) || 1));
+      actualizar();
+    });
+    calc.querySelectorAll("[data-paso]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = (parseInt(campo.value, 10) || 1) + parseInt(b.getAttribute("data-paso"), 10);
+        campo.value = Math.max(1, Math.min(99, n));
+        actualizar();
+      });
+    });
+    actualizar();
+  }
+
   // Historial de versiones, leído de Novedades.txt
   var cont = document.getElementById("novedades");
   if (!cont) return;

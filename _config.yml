@@ -1,12 +1,23 @@
 title: Administrador de Negocios
-description: Punto de venta local, ligero y sin complicaciones para tu negocio.
+description: Punto de venta local y ligero para tu negocio. Ventas, inventario, tickets y caja sin depender de internet.
 lang: es
 url: "https://adnofair.github.io"
 baseurl: "/Administrador-de-Negocios"
 
-# Enlace de descarga (el mismo que usa el actualizador del programa)
-descarga: "https://raw.githubusercontent.com/adnofair/Administrador-de-Negocios/refs/heads/main/update.zip"
 repo: "https://github.com/adnofair/Administrador-de-Negocios"
+
+# Enlace del instalador. Déjalo vacío mientras no esté publicado:
+# la página mostrará "Instalador próximamente".
+instalador: ""
+
+# Enlace para adquirir una licencia (correo, WhatsApp, formulario...).
+# Ejemplos: "mailto:ventas@tunegocio.com"  o  "https://wa.me/521XXXXXXXXXX"
+# Si está vacío, los botones de licencia llevan a la sección de licencias.
+contacto: "https://wa.me/522484893307"
+
+# Promoción por número de equipos: a partir de este número de equipos,
+# uno de ellos no se cobra (máximo 12 meses por negocio).
+promo_minimo_equipos: 3
 
 # Archivos del repo que NO deben publicarse en el sitio
 exclude:

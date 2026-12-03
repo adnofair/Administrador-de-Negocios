@@ -1,0 +1,30 @@
+# Planes de licencia que se muestran en la página y que usa la calculadora.
+# precio_dia: costo por equipo por día (MXN). dias: duración del plan.
+# El total por equipo se calcula solo: precio_dia × dias.
+
+- nombre: Diaria
+  dias: 1
+  precio_dia: 8
+  nota: Para probar o cubrir un día puntual.
+
+- nombre: Semanal
+  dias: 7
+  precio_dia: 8
+  nota: Para temporadas cortas.
+
+- nombre: Mensual
+  dias: 30
+  precio_dia: 8
+  nota: Para el día a día de tu negocio.
+
+- nombre: Semestral
+  dias: 180
+  precio_dia: 7
+  nota: Ahorra $1 por equipo cada día.
+
+- nombre: Anual
+  dias: 365
+  precio_dia: 6
+  nota: El menor costo por día.
+  destacado: true
+
