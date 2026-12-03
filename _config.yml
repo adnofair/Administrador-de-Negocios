@@ -1,0 +1,15 @@
+title: Administrador de Negocios
+description: Punto de venta local, ligero y sin complicaciones para tu negocio.
+lang: es
+url: "https://adnofair.github.io"
+baseurl: "/Administrador-de-Negocios"
+
+# Enlace de descarga (el mismo que usa el actualizador del programa)
+descarga: "https://raw.githubusercontent.com/adnofair/Administrador-de-Negocios/refs/heads/main/update.zip"
+repo: "https://github.com/adnofair/Administrador-de-Negocios"
+
+# Archivos del repo que NO deben publicarse en el sitio
+exclude:
+  - Users.txt
+  - update.zip
+  - README.md
